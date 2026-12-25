@@ -1,0 +1,30 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "moped",
+  "version": "0.1.0",
+  "author": { "name": "Moped", "url": "https://moped.dev/" },
+  "description": "Run commands, track background jobs and transfer files on a persistent Moped Linux VM over MCP.",
+  "homepage": "https://moped.dev/",
+  "repository": "https://github.com/banksoalgere/moped-mcp",
+  "keywords": ["moped", "linux", "vm", "mcp"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Moped",
+        "shortDescription": "A persistent Linux VM",
+        "longDescription": "Review rates and check machine status before you start compute. Run scripts, track background jobs and transfer small files. Files in /workspace survive a stop.",
+        "category": "Developer Tools",
+        "websiteURL": "https://moped.dev/",
+        "privacyPolicyURL": "https://moped.dev/privacy/",
+        "termsOfServiceURL": "https://moped.dev/terms/",
+        "brandColor": "#F54920",
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png",
+        "defaultPrompt": [
+          "Check my Moped site policy and machine status without starting the VM.",
+          "List my Moped jobs and summarize the latest result."
+        ]
+      }
+    }
+  }
+}
