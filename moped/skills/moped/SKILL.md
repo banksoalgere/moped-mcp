@@ -28,15 +28,19 @@ On a pilot machine, use only synthetic data.
   user it can start automatically after they disconnect. Poll `get_machine`
   at intervals until running. Use `stop_machine` to cancel if requested.
 - Use `run_command` for short tasks or `submit_job` for longer ones.
+  Check `resources.foreground_seconds` in `get_pricing`. Current workers allow
+  120 seconds after boot. On older workers without this field, allow 20 seconds.
   Each shell starts in `/workspace`. Commands, jobs and transfers can
   boot the VM. Check exit status and whether output was truncated.
 - Use a unique operation identifier for each `key` argument. Never use a
   credential for it. If a result is uncertain, check `list_jobs` and
   `get_job_status` first. Retry with identical arguments and the same
   operation identifier. Keep the job ID for follow-up.
-- Use `upload_file` and `download_file` for base64 transfers of at most
-  256 KiB per file. Choose a new filename for uploads and verify the
-  SHA-256 digest.
+- Transfers can boot the VM. Check `get_pricing` for `file_transfer.stream.version`.
+  When it is 2, use `transfer_file` for resumable transfers up to 5 GiB per file
+  in chunks up to 2 MiB. For `upload_file` and `download_file`, use base64 and
+  respect `file_transfer.max_bytes` (2 MiB on current workers, 256 KiB on older
+  workers). Choose a new upload name and verify the SHA-256 digest.
 - For a resource change, read `get_resources` first. Supply the current
   boot ID and revision, a unique operation identifier and the reviewed
   policy to `resize_machine` or `autoscale_machine`. Check the result
@@ -51,6 +55,8 @@ For account signup or billing, call `sign_up` with no arguments. Let the
 user complete the form or use the returned link if needed. Keep email
 codes and payment details out of chat. The form may offer a waitlist.
 Opening it neither confirms payment nor changes the connected machine.
+Before payment, explain that checkout does not reserve capacity. A full host
+can delay VM creation or startup even after payment succeeds.
 
 Only for explicit new machine enrollment with a fresh pairing bearer
 already configured, use `request_access`. Show the owner the link and
